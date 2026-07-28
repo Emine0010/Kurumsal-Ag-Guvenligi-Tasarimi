@@ -25,14 +25,16 @@ Küçük ve Orta Ölçekli bir İşletme (KOBİ) için **Cisco Packet Tracer** �
 
 ## 🧱 Ağ Segmentasyonu (VLAN Planı)
 
-|                 Bölge                 | VLAN ID |     Ağ       | Subnet Mask |    Gateway    |              Açıklama                  |
-|                                       |         |              |             |               |                                        |
-| Sistem Odası (İç Sunucular)           | 10      | 10.0.10.0    |   /28       | 10.0.10.9     | Dahili DNS/DHCP, statik IP             |
-| Muhasebe                              | 20      | 10.0.20.0    |   /27       | 10.0.20.10    | Yüksek gizlilik, DHCP (helper-ip)      |
-| Standart Kullanıcılar                 | 30      | 10.0.30.0    |   /26       | 10.0.30.45    | Genel personel, DHCP                   |
-| Misafir Ağı                           | 40      | 10.0.40.0    |   /24       | 10.0.40.1     | Sadece internet erişimi, tamamen izole |
-| DMZ                                   | —       | 10.0.50.0    |   /24       | 10.0.50.1     | Web / Mail / DNS sunucuları            |
-| Yönetim ve BT                         | 99      | 192.168.99.0 |   /28       | 192.168.99.11 | Sadece SSH ile yönetim                 |
+## 🧱 Ağ Segmentasyonu (VLAN Planı)
+
+| Bölge | VLAN ID | Ağ | Subnet Mask | Gateway | Açıklama |
+|---|---|---|---|---|---|
+| Sistem Odası (İç Sunucular) | 10 | 10.0.10.0 | /28 | 10.0.10.9 | Dahili DNS/DHCP, statik IP |
+| Muhasebe | 20 | 10.0.20.0 | /27 | 10.0.20.10 | Yüksek gizlilik, DHCP (helper-ip) |
+| Standart Kullanıcılar | 30 | 10.0.30.0 | /26 | 10.0.30.45 | Genel personel, DHCP |
+| Misafir Ağı | 40 | 10.0.40.0 | /24 | 10.0.40.1 | Sadece internet erişimi, tamamen izole |
+| DMZ | - | 10.0.50.0 | /24 | 10.0.50.1 | Web / Mail / DNS sunucuları |
+| Yönetim ve BT | 99 | 192.168.99.0 | /28 | 192.168.99.11 | Sadece SSH ile yönetim |
 
 ---
 
@@ -52,25 +54,24 @@ Küçük ve Orta Ölçekli bir İşletme (KOBİ) için **Cisco Packet Tracer** �
 
 ## 🖧 Cihaz Rolleri
 
-|           Cihaz             |                                   Görev                                               |
-|                             |                                                                                       |
-| Core Switch (L3 Multilayer) | SVI tabanlı Inter-VLAN routing, merkezi ACL uygulaması                                |
-| Access Switch'ler (L2)      | VLAN ataması, Port Security, kritik departmanlar için fiziksel olarak ayrı switch'ler |
-| Cisco ASA Firewall          | Stateful inceleme, NAT, DMZ sınır kontrolü                                            |
-| Edge Router                 | ISP/WAN bağlantısı                                                                    |
-| Sunucular                   | Dahili DHCP/DNS, DMZ'de Web/Mail/DNS                                                  |
+| Cihaz | Görev |
+|---|---|
+| Core Switch (L3 Multilayer) | SVI tabanlı Inter-VLAN routing, merkezi ACL uygulaması |
+| Access Switch'ler (L2) | VLAN ataması, Port Security, kritik departmanlar için fiziksel olarak ayrı switch'ler |
+| Cisco ASA Firewall | Stateful inceleme, NAT, DMZ sınır kontrolü |
+| Edge Router | ISP/WAN bağlantısı |
+| Sunucular | Dahili DHCP/DNS, DMZ'de Web/Mail/DNS |
 
 ---
 
 ## 🐞 Karşılaşılan Sorunlar ve Çözümleri
 
-|                          Sorun                                 |                          Kök Neden                               |                                        Çözüm                                             |
-|                                                                |                                                                  |                                                                                          |
-| Departmanlar arası tek yönlü ping hatası                       | Stateless ACL'nin dönüş trafiğini engellemesi                    | `permit icmp ... echo-reply` istisna kuralları eklendi                                   |
-| Paylaşımlı access switch'te SPOF riski                         | Muhasebe ve Yönetim aynı fiziksel switch'te                      | Ayrı fiziksel switch'lere taşındı (maliyet yerine yüksek erişilebilirlik tercih edildi)  |
-| Port Security ihlali sonrası portun açılmaması                 | Cisco'nun `err-disable` mekanizması manuel müdahale gerektiriyor | SSH ile switch'e bağlanıp ilgili arayüzde `shutdown` / `no shutdown` komutları uygulandı |
-| Packet Tracer'da mail servislerinde native SSL/TLS desteği yok | Simülatör kısıtlaması                                            | Savunma Layer 4'e kaydırıldı — gelen POP3 engellendi, web'de HTTPS zorunlu kılındı       |
-
+| Sorun | Kök Neden | Çözüm |
+|---|---|---|
+| Departmanlar arası tek yönlü ping hatası | Stateless ACL'nin dönüş trafiğini engellemesi | `permit icmp ... echo-reply` istisna kuralları eklendi |
+| Paylaşımlı access switch'te SPOF riski | Muhasebe ve Yönetim aynı fiziksel switch'te | Ayrı fiziksel switch'lere taşındı (maliyet yerine yüksek erişilebilirlik tercih edildi) |
+| Port Security ihlali sonrası portun açılmaması | Cisco'nun `err-disable` mekanizması manuel müdahale gerektiriyor | SSH ile switch'e bağlanıp ilgili arayüzde `shutdown` / `no shutdown` komutları uygulandı |
+| Packet Tracer'da mail servislerinde native SSL/TLS desteği yok | Simülatör kısıtlaması | Savunma Layer 4'e kaydırıldı — gelen POP3 engellendi, web'de HTTPS zorunlu kılındı |
 ---
 
 ## 📁 Depo Yapısı
